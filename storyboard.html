@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280" />
+<title>NO TWO ALIKE — Storyboard / Akesha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:        #f0e8d8;
+    --paper-deep:   #e6dcc6;
+    --paper-edge:   #d8cdb3;
+    --ink:          #1a1f33;
+    --ink-soft:     #3a4055;
+    --ink-mute:     #6b6a5e;
+    --amber:        #b87a2b;
+    --amber-deep:   #8a5818;
+    --crimson:      #8a2f2a;
+    --slug:         #0d0f18;
+    --grid:         #c9bfa4;
+
+    /* domain colors from a CliftonStrengths-style dashboard */
+    --d-influence:  #c2452f;
+    --d-execute:    #5b6cb8;
+    --d-relate:     #4b8a4f;
+    --d-strategy:   #6a3f7a;
+
+    --font-display: "Instrument Serif", "Times New Roman", serif;
+    --font-body:    "Newsreader", "Iowan Old Style", Georgia, serif;
+    --font-mono:    "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at 30% 0%, #f5eedd 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, #ece1c6 0%, transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 56px 56px 120px;
+    position: relative;
+  }
+
+  /* paper texture */
+  .page::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(120,90,40,0.06) 0, transparent 18%),
+      radial-gradient(circle at 88% 22%, rgba(120,90,40,0.05) 0, transparent 22%),
+      radial-gradient(circle at 70% 70%, rgba(80,40,10,0.04) 0, transparent 18%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: auto, auto, auto, 180px 180px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .page > * { position: relative; z-index: 1; }
+
+  /* ────────── HEADER / SLATE ────────── */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; background: var(--crimson); border-radius: 50%; display: inline-block; }
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 112px;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .wordmark .ital { font-style: italic; color: var(--amber-deep); }
+  .subtitle {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 26px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .slate {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    padding: 14px 18px;
+    border: 1px solid var(--ink-mute);
+    background: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    min-width: 340px;
+  }
+  .slate dt { color: var(--ink-mute); font-weight: 500; }
+  .slate dd { margin: 0; color: var(--ink); font-weight: 700; }
+
+  /* ────────── LOGLINE + CHARACTER STRIP ────────── */
+  .strip {
+    display: grid;
+    grid-template-columns: 220px 1fr 320px;
+    gap: 32px;
+    align-items: stretch;
+    margin: 28px 0 12px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--grid);
+  }
+  .charchip {
+    border: 1px solid var(--ink);
+    background: var(--paper-deep);
+    padding: 10px;
+  }
+  .charchip img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    filter: contrast(1.02) saturate(0.98);
+  }
+  .charchip .clabel {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+  }
+  .logline {
+    font-family: var(--font-display);
+    font-size: 38px;
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    text-wrap: pretty;
+    margin: 0;
+  }
+  .logline em { color: var(--amber-deep); font-style: italic; }
+  .logline .small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+    font-style: normal;
+  }
+  .meta-card {
+    border: 1px solid var(--ink-mute);
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.4);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+  .meta-card h4 {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 700;
+  }
+  .meta-card strong { color: var(--ink); }
+  .meta-row { display: flex; justify-content: space-between; gap: 12px; }
+  .meta-row + .meta-row { border-top: 1px dashed var(--grid); padding-top: 5px; margin-top: 5px; }
+
+  /* ────────── FIVE-MOMENT TIMELINE ────────── */
+  .arc {
+    margin: 28px 0 32px;
+    padding: 20px 24px 24px;
+    border: 1px solid var(--ink);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.5), transparent),
+      var(--paper-deep);
+  }
+  .arc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+  .arc-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .arc-title .ital { font-style: italic; color: var(--amber-deep); }
+  .arc-runtime {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .arc-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    position: relative;
+  }
+  .arc-track::before {
+    content: "";
+    position: absolute;
+    top: 14px; left: 12px; right: 12px;
+    height: 1.5px;
+    background: var(--ink-soft);
+  }
+  .beat {
+    text-align: center;
+    position: relative;
+    padding-top: 32px;
+  }
+  .beat::before {
+    content: "";
+    position: absolute;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    z-index: 1;
+  }
+  .beat[data-active]::before { background: var(--amber); border-color: var(--amber-deep); }
+  .beat-name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .beat-label {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .beat-frames {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--amber-deep);
+  }
+  .beat-desc {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    text-wrap: pretty;
+    margin-top: 6px;
+  }
+
+  /* ────────── STORYBOARD GRID ────────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 28px;
+    margin-top: 12px;
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.6), transparent 40%),
+      var(--paper-deep);
+    border: 1px solid var(--ink);
+    box-shadow:
+      2px 3px 0 rgba(26,31,51,0.08),
+      0 14px 28px -16px rgba(26,31,51,0.25);
+  }
+  .frame-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--slug);
+    color: #f3ead4;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .frame-num {
+    background: var(--amber);
+    color: var(--slug);
+    padding: 2px 7px 1px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+  .frame-top .slot {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .frame-top .pipe { color: #5c5746; flex-shrink: 0; }
+  .frame-top .scene { color: #c8b886; overflow: hidden; text-overflow: ellipsis; }
+  .frame-top .dur {
+    background: rgba(255,255,255,0.08);
+    padding: 2px 7px 1px;
+    border: 1px solid #4a4636;
+    flex-shrink: 0;
+  }
+
+  /* Responsive: collapse to single-column on narrower viewports */
+  @media (max-width: 1080px) {
+    .page { padding: 36px 28px 80px; }
+    .grid { grid-template-columns: 1fr; gap: 22px; }
+    .strip { grid-template-columns: 160px 1fr; }
+    .strip .meta-card { grid-column: 1 / -1; }
+    .masthead { grid-template-columns: 1fr; }
+    .wordmark { font-size: 84px; }
+    .arc-track { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .beat-label { font-size: 17px; }
+    .beat-desc { font-size: 11px; }
+    .colophon { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .arc-track { grid-template-columns: 1fr 1fr; }
+    .arc-track::before { display: none; }
+    .beat { padding-top: 8px; text-align: left; }
+    .beat::before { display: none; }
+    .strip { grid-template-columns: 1fr; }
+  }
+
+  .frame-image {
+    position: relative;
+    aspect-ratio: 2.39 / 1;
+    overflow: hidden;
+    background: #0a0a0a;
+    border-top: 1px solid #2a2a2a;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .frame-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .frame-image .overlay-tl,
+  .frame-image .overlay-tr,
+  .frame-image .overlay-bl,
+  .frame-image .overlay-br {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #f3ead4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    padding: 6px 9px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.45), transparent);
+    pointer-events: none;
+  }
+  .frame-image .overlay-tl { top: 0; left: 0; }
+  .frame-image .overlay-tr { top: 0; right: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45), transparent); }
+  .frame-image .overlay-bl {
+    bottom: 0; left: 0; top: auto;
+    background: linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+  }
+  .frame-image .overlay-br {
+    bottom: 0; right: 0; top: auto;
+    background: linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+  }
+
+  /* Subtitle (dialogue) baked onto the frame */
+  .subtitle-overlay {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 14px;
+    text-align: center;
+    pointer-events: none;
+    padding: 0 8%;
+  }
+  .subtitle-overlay span {
+    display: inline;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.35;
+    color: #fff;
+    text-shadow:
+      0 1px 0 rgba(0,0,0,0.9),
+      0 0 6px rgba(0,0,0,0.6),
+      0 0 14px rgba(0,0,0,0.4);
+    letter-spacing: 0.005em;
+  }
+
+  /* ────────── BROLL: LAPTOP SCREEN (frame 4) ────────── */
+  .laptop-screen {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,170,80,0.10), transparent 50%),
+      linear-gradient(135deg, #1c2030 0%, #11141f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .laptop-screen::before {
+    /* simulate room light reflection */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(115deg, rgba(255,255,255,0.04) 0%, transparent 30%, transparent 70%, rgba(255,180,90,0.08) 100%);
+    pointer-events: none;
+  }
+  .report {
+    width: 78%;
+    background: #f4ecd8;
+    padding: 22px 26px 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    transform: perspective(900px) rotateX(2deg);
+    font-family: var(--font-body);
+  }
+  .report-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #1a1f33;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .report-head .name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .report-head .sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  .domains {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .dom {
+    height: 16px; position: relative;
+    border-radius: 2px;
+    font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.1em;
+    color: #fff; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center;
+    padding-top: 1px;
+  }
+  .dom.i { background: var(--d-influence); }
+  .dom.e { background: var(--d-execute); }
+  .dom.r { background: var(--d-relate); }
+  .dom.s { background: var(--d-strategy); }
+  .themes {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .row {
+    display: grid; grid-template-columns: 18px 1fr 60px;
+    gap: 8px; align-items: center;
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--ink);
+  }
+  .row .num { color: var(--ink-mute); }
+  .row .bar { height: 6px; }
+  .row .bar.i { background: var(--d-influence); }
+  .row .bar.e { background: var(--d-execute); }
+  .row .bar.r { background: var(--d-relate); }
+  .row .bar.s { background: var(--d-strategy); }
+  .row .label { font-family: var(--font-body); font-size: 11px; }
+  .cursor {
+    position: absolute;
+    top: 62%; left: 58%;
+    color: #f3ead4;
+    font-size: 14px;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
+  }
+
+  /* ────────── FRAME BODY ────────── */
+  .frame-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .frame-action {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+    margin: 0;
+  }
+  .frame-action .stage {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    margin-right: 8px;
+  }
+  .frame-dialogue {
+    background: rgba(255,255,255,0.45);
+    border-left: 3px solid var(--amber);
+    padding: 8px 12px 9px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .frame-dialogue .speaker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-right: 8px;
+  }
+  .frame-dialogue.silent {
+    font-style: italic;
+    color: var(--ink-mute);
+    border-left-color: var(--ink-mute);
+  }
+  .frame-prompt {
+    border-top: 1px dashed var(--grid);
+    padding-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .frame-prompt .ptag {
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ────────── SECTION HEADS ────────── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin: 48px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .section-head .num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .section-head .note {
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-left: auto;
+    font-size: 14px;
+  }
+
+  /* ────────── FOOTER ────────── */
+  .colophon {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .colophon h5 {
+    margin: 0 0 8px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .colophon strong { color: var(--ink); }
+  .colophon .signature {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 28px;
+    color: var(--ink);
+  }
+
+  /* ────────── REEL ────────── */
+  .reel {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1.55fr;
+    gap: 22px;
+    align-items: start;
+    margin-top: 8px;
+  }
+  .clip {
+    background: var(--paper-deep);
+    border: 1px solid var(--ink);
+    box-shadow: 2px 3px 0 rgba(26,31,51,0.08), 0 14px 28px -16px rgba(26,31,51,0.25);
+    display: flex; flex-direction: column;
+  }
+  .clip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--slug);
+    color: #f3ead4;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .clip-top .tk {
+    background: var(--amber);
+    color: var(--slug);
+    padding: 2px 7px 1px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+  .clip-top .slot { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .clip-top .pipe { color: #5c5746; flex-shrink: 0; }
+  .clip-top .scene { color: #c8b886; overflow: hidden; text-overflow: ellipsis; }
+  .clip-top .fmt {
+    background: rgba(255,255,255,0.08);
+    padding: 2px 7px 1px;
+    border: 1px solid #4a4636;
+    flex-shrink: 0;
+  }
+  .clip-video {
+    position: relative;
+    background: #000;
+    border-top: 1px solid #2a2a2a;
+    border-bottom: 1px solid #2a2a2a;
+    overflow: hidden;
+  }
+  .clip-video.wide  { aspect-ratio: 16 / 9; }
+  .clip-video.short { aspect-ratio: 9 / 16; }
+  .clip-video iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0;
+    display: block;
+  }
+  .clip-caption {
+    padding: 14px 16px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .clip-caption .ttl {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0;
+  }
+  .clip-caption .ttl em { color: var(--amber-deep); font-style: italic; }
+  .clip-caption .meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .clip-caption p {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  @media (max-width: 1080px) {
+    .reel { grid-template-columns: 1fr; }
+    .clip-video.short { width: 100%; max-width: 420px; margin: 0 auto; }
+    .clip:has(.clip-video.short) { max-width: 460px; margin: 0 auto; align-self: center; }
+  }
+
+  /* small print at edge */
+  .edge {
+    position: absolute;
+    top: 56px; right: -8px;
+    transform: rotate(90deg);
+    transform-origin: top right;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.3em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="page" data-screen-label="01 Storyboard">
+
+  <!-- ═══════════════════════ MASTHEAD ═══════════════════════ -->
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Project No. 04 / Storyboard &amp; Pre-Vis</span>
+        <span>·</span>
+        <span>Five-Moment Framework</span>
+        <span>·</span>
+        <span>Cinematic Documentary</span>
+      </div>
+      <h1 class="wordmark">No Two<br><span class="ital">Alike</span><span style="font-style:normal">.</span></h1>
+      <div class="subtitle">A short documentary about a strengths coach &amp; the report that is never the same twice.</div>
+    </div>
+    <dl class="slate">
+      <dt>Project</dt><dd>NO TWO ALIKE</dd>
+      <dt>Subject</dt><dd>AKESHA — STRENGTHS COACH</dd>
+      <dt>Format</dt><dd>2.39:1 ANAMORPHIC · 24FPS</dd>
+      <dt>Runtime</dt><dd>00:26 (target 20–30s)</dd>
+      <dt>Frames</dt><dd>08 / EST · INTRO · CONFLICT · CLIMAX · RES</dd>
+      <dt>Tools</dt><dd>RUNWAY GEN-4 · VEO 3 · NANO BANANA</dd>
+      <dt>Storyboard</dt><dd>v1.0 — 16 MAY 2026</dd>
+    </dl>
+  </header>
+
+  <!-- ═══════════════════════ LOGLINE STRIP ═══════════════════════ -->
+  <section class="strip">
+    <div class="charchip">
+      <img src="assets/character-sheet.jpg" alt="Akesha character reference" />
+      <div class="clabel"><span>AKESHA · LEAD</span><span>REF 01</span></div>
+    </div>
+
+    <p class="logline">
+      <span class="small">Logline</span>
+      A university coach explains why the report she hands to every client is, by design, <em>never the same one twice</em> — and why that is the whole point of the work.
+    </p>
+
+    <aside class="meta-card">
+      <h4>Production Notes</h4>
+      <div class="meta-row"><span>Aspect</span><strong>2.39 : 1</strong></div>
+      <div class="meta-row"><span>Palette</span><strong>Navy / Amber / Walnut</strong></div>
+      <div class="meta-row"><span>Lensing</span><strong>35mm · T1.8 · shallow</strong></div>
+      <div class="meta-row"><span>Lighting</span><strong>Golden hour, practical</strong></div>
+      <div class="meta-row"><span>Dialogue</span><strong>Frames 03 · 05 · 07</strong></div>
+      <div class="meta-row"><span>B-Roll</span><strong>Frames 04 · 06 (5s)</strong></div>
+    </aside>
+  </section>
+
+  <!-- ═══════════════════════ FIVE-MOMENT ARC ═══════════════════════ -->
+  <section class="arc" aria-label="Five-moment framework">
+    <div class="arc-header">
+      <h3 class="arc-title">The <span class="ital">five-moment</span> arc</h3>
+      <span class="arc-runtime">Total · 00:00 → 00:26</span>
+    </div>
+    <div class="arc-track">
+      <div class="beat" data-active>
+        <div class="beat-name">Moment I</div>
+        <h4 class="beat-label">Establishing</h4>
+        <div class="beat-frames">Frame 01 · 3s</div>
+        <p class="beat-desc">The world: a quiet university campus, golden hour through tall glass.</p>
+      </div>
+      <div class="beat" data-active>
+        <div class="beat-name">Moment II</div>
+        <h4 class="beat-label">Introduction</h4>
+        <div class="beat-frames">Frame 02 · 2s</div>
+        <p class="beat-desc">Meet Akesha at her desk — laptop open, report between her hands.</p>
+      </div>
+      <div class="beat" data-active>
+        <div class="beat-name">Moment III</div>
+        <h4 class="beat-label">Conflict</h4>
+        <div class="beat-frames">Frames 03 – 04 · 6s</div>
+        <p class="beat-desc">The misconception is named; the dashboard reveals the real shape of the data.</p>
+      </div>
+      <div class="beat" data-active>
+        <div class="beat-name">Moment IV</div>
+        <h4 class="beat-label">Climax</h4>
+        <div class="beat-frames">Frames 05 – 06 · 7s</div>
+        <p class="beat-desc">An eye-line close-up lands the thesis: order of themes, never identical.</p>
+      </div>
+      <div class="beat" data-active>
+        <div class="beat-name">Moment V</div>
+        <h4 class="beat-label">Resolution</h4>
+        <div class="beat-frames">Frames 07 – 08 · 8s</div>
+        <p class="beat-desc">Proof of practice, then a breath. The office settles back into light.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ SECTION HEAD ═══════════════════════ -->
+  <div class="section-head">
+    <span class="num">A · 08 frames</span>
+    <h2>Shot board</h2>
+    <span class="note">Read left → right, top → bottom. All frames 2.39:1, 24fps.</span>
+  </div>
+
+  <!-- ═══════════════════════ STORYBOARD GRID ═══════════════════════ -->
+  <div class="grid">
+
+    <!-- ════════ FRAME 01 ════════ -->
+    <article class="frame" data-screen-label="Frame 01 Establishing">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">01</span>
+          <span>EST · WIDE</span>
+          <span class="pipe">/</span>
+          <span class="scene">EXT–INT · DAY</span>
+        </div>
+        <span class="dur">03 SEC</span>
+      </div>
+      <div class="frame-image">
+        <img src="assets/frame-01-establish.jpg" alt="Wide of campus through office windows" />
+        <span class="overlay-tl">SC 01 · TK 01</span>
+        <span class="overlay-tr">35mm · T2.8</span>
+        <span class="overlay-bl">PUSH-IN, SLOW</span>
+        <span class="overlay-br">AMBIENT</span>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>Late-afternoon light spills through floor-to-ceiling glass onto a quiet university quad — brick buildings, mature trees, a single lamp glowing on a side table. The room is empty; the world outside is the establishing world. Camera begins a slow push-in.</p>
+        <div class="frame-dialogue silent"><span class="speaker">SFX</span>Distant footsteps in a hallway. Soft HVAC hum. No dialogue.</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          A slow cinematic push-in through a floor-to-ceiling office window onto a traditional university quad. Brick academic buildings, mature trees, soft overcast late-afternoon light, no people in frame. A glass pendant lamp glows warmly on a wooden side table in the foreground. Shallow depth of field, anamorphic 2.39:1, prestige documentary grade, natural color, 24fps, 3 seconds.
+        </div>
+      </div>
+    </article>
+
+    <!-- ════════ FRAME 02 ════════ -->
+    <article class="frame" data-screen-label="Frame 02 Introduction">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">02</span>
+          <span>MEDIUM · HERO</span>
+          <span class="pipe">/</span>
+          <span class="scene">INT · OFFICE</span>
+        </div>
+        <span class="dur">02 SEC</span>
+      </div>
+      <div class="frame-image">
+        <img src="assets/frame-02-hero.jpg" alt="Akesha seated at her desk" />
+        <span class="overlay-tl">SC 02 · TK 01</span>
+        <span class="overlay-tr">50mm · T2</span>
+        <span class="overlay-bl">STATIC FRAME</span>
+        <span class="overlay-br">PRACTICAL KEY</span>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>AKESHA sits centered behind a walnut desk, laptop open beside her, a printed strengths report face-up. She lifts her eyes to camera with calm authority — a held, breathing beat before the first line.</p>
+        <div class="frame-dialogue silent"><span class="speaker">Akesha</span>(Silent. A small inhale before she speaks.)</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          A Black woman in her early 40s, shoulder-length natural curly hair with caramel highlights, navy blazer over a black top, sits at a wood desk in front of floor-to-ceiling windows overlooking a brick university campus. Laptop open beside her, a printed strengths report lying flat. She looks calmly into camera. Warm interior lamp glow on her right. 50mm, T2, anamorphic 2.39:1, prestige documentary, natural skin texture, 24fps, 2 seconds, no camera movement.
+        </div>
+      </div>
+    </article>
+
+    <!-- ════════ FRAME 03 ════════ -->
+    <article class="frame" data-screen-label="Frame 03 Conflict">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">03</span>
+          <span>MS · GESTURE</span>
+          <span class="pipe">/</span>
+          <span class="scene">INT · OFFICE · 3⁄4</span>
+        </div>
+        <span class="dur">03 SEC</span>
+      </div>
+      <div class="frame-image">
+        <img src="assets/frame-03-medium.jpg" alt="Akesha gesturing mid-sentence" />
+        <span class="overlay-tl">SC 03 · TK 02</span>
+        <span class="overlay-tr">35mm · T1.8</span>
+        <span class="overlay-bl">DIALOGUE — A</span>
+        <span class="overlay-br">GOLDEN HOUR</span>
+        <div class="subtitle-overlay"><span>"It's not a personality type…"</span></div>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>Three-quarter angle on Akesha. She lifts a hand, finger raised mid-thought. Backlit golden rim catches the curls. Bookshelves and potted plants softly out of focus behind her — the world recedes around her voice.</p>
+        <div class="frame-dialogue"><span class="speaker">Akesha</span>"It's not a personality type…"</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          Same Black woman, navy blazer, natural curly hair with caramel highlights, three-quarter angle, gesturing with one raised hand mid-sentence. Backlit golden hour rim light through tall windows, bookshelves and potted plants softly out of focus. She speaks calmly with authority. Lip-sync the line "It's not a personality type…" Anamorphic 2.39:1, 35mm, T1.8, prestige documentary, 24fps, 3 seconds.
+        </div>
+      </div>
+    </article>
+
+    <!-- ════════ FRAME 04 ════════ -->
+    <article class="frame" data-screen-label="Frame 04 B-roll insert">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">04</span>
+          <span>INSERT · B-ROLL</span>
+          <span class="pipe">/</span>
+          <span class="scene">LAPTOP SCREEN</span>
+        </div>
+        <span class="dur">03 SEC</span>
+      </div>
+      <div class="frame-image">
+        <!-- B-roll: laptop screen mocked in HTML -->
+        <div class="laptop-screen" aria-label="Laptop screen with strengths report">
+          <div class="report">
+            <div class="report-head">
+              <div class="name">AKESHA J.</div>
+              <div class="sub">CliftonStrengths · Top 10 · 11.05.26</div>
+            </div>
+            <div class="domains">
+              <div class="dom i">Influencing</div>
+              <div class="dom e">Executing</div>
+              <div class="dom r">Relationship</div>
+              <div class="dom s">Strategic</div>
+            </div>
+            <div class="themes">
+              <div class="row"><span class="num">01</span><span class="bar s" style="width:96%"></span><span class="label">Strategic</span></div>
+              <div class="row"><span class="num">02</span><span class="bar r" style="width:88%"></span><span class="label">Empathy</span></div>
+              <div class="row"><span class="num">03</span><span class="bar i" style="width:80%"></span><span class="label">Activator</span></div>
+              <div class="row"><span class="num">04</span><span class="bar s" style="width:74%"></span><span class="label">Learner</span></div>
+              <div class="row"><span class="num">05</span><span class="bar r" style="width:68%"></span><span class="label">Developer</span></div>
+              <div class="row"><span class="num">06</span><span class="bar e" style="width:60%"></span><span class="label">Achiever</span></div>
+              <div class="row"><span class="num">07</span><span class="bar i" style="width:54%"></span><span class="label">Communication</span></div>
+              <div class="row"><span class="num">08</span><span class="bar s" style="width:48%"></span><span class="label">Input</span></div>
+            </div>
+          </div>
+          <div class="cursor">▲</div>
+        </div>
+        <span class="overlay-tl">SC 04 · TK 01</span>
+        <span class="overlay-tr">85mm MACRO</span>
+        <span class="overlay-bl">B-ROLL · INSERT</span>
+        <span class="overlay-br">DOLLY IN</span>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>Over-the-shoulder insert. The laptop fills frame. Four color-coded domains stack across the top — Influencing (red), Executing (blue), Relationship (green), Strategic (purple). Cursor drifts to <em>Strategic</em>, ordered #01. A subtle dolly-in nudges us deeper into the screen.</p>
+        <div class="frame-dialogue silent"><span class="speaker">VO</span>(Akesha's voice carries from frame 03 into 04. No new line here.)</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          Cinematic over-the-shoulder insert of a MacBook screen displaying a strengths report dashboard: four color-coded domain headers — red INFLUENCING, blue EXECUTING, green RELATIONSHIP BUILDING, purple STRATEGIC THINKING — with a ranked vertical list of theme names below. Cursor drifts upward. Soft camera dolly-in. Warm room light, shallow depth of field, anamorphic 2.39:1, 85mm macro, 24fps, 3 seconds.
+        </div>
+      </div>
+    </article>
+
+    <!-- ════════ FRAME 05 ════════ -->
+    <article class="frame" data-screen-label="Frame 05 Climax">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">05</span>
+          <span>ECU · EYE-LINE</span>
+          <span class="pipe">/</span>
+          <span class="scene">INT · OFFICE</span>
+        </div>
+        <span class="dur">05 SEC</span>
+      </div>
+      <div class="frame-image">
+        <img src="assets/frame-05-ecu.jpg" alt="Extreme close-up on Akesha" />
+        <span class="overlay-tl">SC 05 · TK 03</span>
+        <span class="overlay-tr">85mm · T1.4</span>
+        <span class="overlay-bl">DIALOGUE — B</span>
+        <span class="overlay-br">HERO BEAT</span>
+        <div class="subtitle-overlay"><span>"…the report is generated based on the order of your themes, which means no two are alike."</span></div>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>Tight on Akesha's face. Direct eye contact with camera, the smallest knowing smile. Golden rim light wraps the hair from behind; the background dissolves into warm bokeh. This is the thesis statement — held long.</p>
+        <div class="frame-dialogue"><span class="speaker">Akesha</span>"…the report is generated based on the order of your themes, which means no two are alike."</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          Extreme close-up of the same Black woman's face filling frame, direct eye contact with camera, the slightest knowing smile, natural skin texture and fine detail. Golden hour rim light wrapping her curly hair from behind. Background fully out of focus warm bokeh. Anamorphic 2.39:1, 85mm, T1.4. Lip-sync: "the report is generated based on the order of your themes, which means no two are alike." 24fps, 5 seconds.
+        </div>
+      </div>
+    </article>
+
+    <!-- ════════ FRAME 06 ════════ -->
+    <article class="frame" data-screen-label="Frame 06 B-roll hands">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">06</span>
+          <span>INSERT · HANDS</span>
+          <span class="pipe">/</span>
+          <span class="scene">B-ROLL</span>
+        </div>
+        <span class="dur">02 SEC</span>
+      </div>
+      <div class="frame-image">
+        <img src="assets/frame-06-hands.jpg" alt="Akesha's hands, fingertips touching" />
+        <span class="overlay-tl">SC 06 · TK 01</span>
+        <span class="overlay-tr">100mm MACRO</span>
+        <span class="overlay-bl">B-ROLL · INSERT</span>
+        <span class="overlay-br">HOLD</span>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>Cut to her hands meeting mid-frame, fingertips lightly pressed. Navy blazer fabric texture, the slight gleam on a fingernail. A held breath of consideration before the resolution.</p>
+        <div class="frame-dialogue silent"><span class="speaker">VO</span>(Tail of "…no two are alike." carries under the cut.)</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          Macro insert close-up of a Black woman's hands meeting mid-frame, fingertips lightly pressed together in a contemplative gesture, against a navy blazer over a black top. Visible fabric texture, warm side light from the right. Locked off, no camera movement. Anamorphic 2.39:1, 100mm macro, T2.8, 24fps, 2 seconds.
+        </div>
+      </div>
+    </article>
+
+    <!-- ════════ FRAME 07 ════════ -->
+    <article class="frame" data-screen-label="Frame 07 Resolution dialogue">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">07</span>
+          <span>OTS · CLIENT</span>
+          <span class="pipe">/</span>
+          <span class="scene">INT · OFFICE</span>
+        </div>
+        <span class="dur">05 SEC</span>
+      </div>
+      <div class="frame-image">
+        <img src="assets/frame-07-ots.jpg" alt="Over-the-shoulder of Akesha speaking to a client" />
+        <span class="overlay-tl">SC 07 · TK 02</span>
+        <span class="overlay-tr">40mm · T2</span>
+        <span class="overlay-bl">DIALOGUE — C</span>
+        <span class="overlay-br">OTS · CLIENT</span>
+        <div class="subtitle-overlay"><span>"I've coached close to 40 people, and I haven't seen the same report twice."</span></div>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>Over the client's shoulder (foreground out of focus). Akesha gestures open-palmed across the wood desk; a framed diploma is just visible behind her on the wood-paneled wall. The proof of practice — calm, warm, certain.</p>
+        <div class="frame-dialogue"><span class="speaker">Akesha</span>"I've coached close to 40 people, and I haven't seen the same report twice."</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          Cinematic over-the-shoulder shot from behind a client (foreground out-of-focus shoulder, blurred laptop edge bottom-left). Same Black woman in navy blazer, mid-ground, gesturing open-palmed across a wood desk, calm warm smile. Framed diploma softly visible on the wood-paneled wall behind her. Warm office light. Anamorphic 2.39:1, 40mm, T2. Lip-sync: "I've coached close to 40 people, and I haven't seen the same report twice." 24fps, 5 seconds.
+        </div>
+      </div>
+    </article>
+
+    <!-- ════════ FRAME 08 ════════ -->
+    <article class="frame" data-screen-label="Frame 08 Resolution wide">
+      <div class="frame-top">
+        <div class="slot">
+          <span class="frame-num">08</span>
+          <span>WIDE · HOLD</span>
+          <span class="pipe">/</span>
+          <span class="scene">INT · OFFICE</span>
+        </div>
+        <span class="dur">03 SEC</span>
+      </div>
+      <div class="frame-image">
+        <img src="assets/frame-08-wide.jpg" alt="Wide hold on Akesha's office" />
+        <span class="overlay-tl">SC 08 · TK 01</span>
+        <span class="overlay-tr">28mm · T2.8</span>
+        <span class="overlay-bl">SLOW PULLBACK</span>
+        <span class="overlay-br">CLOSING BEAT</span>
+      </div>
+      <div class="frame-body">
+        <p class="frame-action"><span class="stage">Action</span>A breath of silence. Akesha softly closes the laptop. The printed report sits face-up between her and the empty chair opposite. Camera holds, then pulls back almost imperceptibly. Light shifts. End frame.</p>
+        <div class="frame-dialogue silent"><span class="speaker">SFX</span>Soft laptop click. Distant campus quiet. Ambient pads fade.</div>
+        <div class="frame-prompt">
+          <span class="ptag">Runway / Veo prompt</span>
+          Wide hold on a university coaching office at golden hour. Black woman in navy blazer slowly closes a laptop, a printed strengths report on the wood desk between her and an empty chair opposite. Floor-to-ceiling windows show a brick campus quad beyond, warm lamp glow on the right. Slow, almost imperceptible camera pullback. Anamorphic 2.39:1, 28mm, T2.8, 24fps, 3 seconds.
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ═══════════════════════ REEL ═══════════════════════ -->
+  <div class="section-head">
+    <span class="num">B · 03 clips</span>
+    <h2>The reel</h2>
+    <span class="note">Final cut &amp; references — click to play.</span>
+  </div>
+
+  <section class="reel" aria-label="Generated and reference footage">
+
+    <article class="clip" data-screen-label="Reel Take 01">
+      <div class="clip-top">
+        <div class="slot">
+          <span class="tk">TK 01</span>
+          <span>FINAL CUT</span>
+          <span class="pipe">/</span>
+          <span class="scene">NO TWO ALIKE</span>
+        </div>
+        <span class="fmt">16:9</span>
+      </div>
+      <div class="clip-video wide">
+        <iframe
+          src="https://www.youtube.com/embed/84SfOiKOclc?rel=0&modestbranding=1"
+          title="Final cut — No Two Alike"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="clip-caption">
+        <span class="meta">Take 01 · Final cut</span>
+        <h4 class="ttl">The <em>assembled</em> short.</h4>
+        <p>The full 26-second piece cut from the storyboard above — establishing, intro, the three dialogue beats, the two B-roll inserts, the closing hold.</p>
+      </div>
+    </article>
+
+    <article class="clip" data-screen-label="Reel Take 02">
+      <div class="clip-top">
+        <div class="slot">
+          <span class="tk">TK 02</span>
+          <span>VERTICAL</span>
+          <span class="pipe">/</span>
+          <span class="scene">SHORT</span>
+        </div>
+        <span class="fmt">9:16</span>
+      </div>
+      <div class="clip-video short">
+        <iframe
+          src="https://www.youtube.com/embed/kzujo43tnEg?rel=0&modestbranding=1"
+          title="Reference short"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="clip-caption">
+        <span class="meta">Take 02 · Vertical reference</span>
+        <h4 class="ttl">A <em>9:16</em> companion.</h4>
+        <p>A vertical-format reference for the social cut — same character, tighter framing, designed for phone-first viewing.</p>
+      </div>
+    </article>
+
+    <article class="clip" data-screen-label="Reel Take 03">
+      <div class="clip-top">
+        <div class="slot">
+          <span class="tk">TK 03</span>
+          <span>REFERENCE</span>
+          <span class="pipe">/</span>
+          <span class="scene">TONE · LIGHT</span>
+        </div>
+        <span class="fmt">16:9</span>
+      </div>
+      <div class="clip-video wide">
+        <iframe
+          src="https://www.youtube.com/embed/qTeWaYpnTkI?rel=0&modestbranding=1"
+          title="Tone and lighting reference"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="clip-caption">
+        <span class="meta">Take 03 · Tone reference</span>
+        <h4 class="ttl">The <em>look</em> we're chasing.</h4>
+        <p>Tone, lensing, and golden-hour lighting reference — the prestige-documentary look the storyboard frames are pulling from.</p>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ═══════════════════════ COLOPHON ═══════════════════════ -->
+  <footer class="colophon">
+    <div>
+      <h5>Director's note</h5>
+      <p>The spine of the cut is a single thought — <strong>no two reports alike</strong> — delivered in three measured beats (03 · 05 · 07). The B-roll (04 · 06) is not decoration; it is the visual evidence that the words are not abstract. Lensing tightens through the conflict and climax, then loosens back to a wide for the resolution. The light begins and ends with the campus outside the glass: this is a story about <em>people</em>, but the world frames it.</p>
+    </div>
+    <div>
+      <h5>Dialogue budget</h5>
+      <p>
+        <strong>03·</strong> "It's not a personality type…"<br>
+        <strong>05·</strong> "…the report is generated based on the order of your themes, which means no two are alike."<br>
+        <strong>07·</strong> "I've coached close to 40 people, and I haven't seen the same report twice."
+      </p>
+    </div>
+    <div>
+      <h5>B-roll budget · 05 sec total</h5>
+      <p>
+        <strong>04·</strong> Laptop screen — color-coded domains, ranked themes (3s)<br>
+        <strong>06·</strong> Hands meeting, fingertips pressed (2s)
+      </p>
+      <p style="margin-top:14px;" class="signature">Akesha</p>
+    </div>
+  </footer>
+
+  <span class="edge">No Two Alike · Storyboard v1.0 · Five-Moment Framework · 2.39:1 · 26 sec</span>
+</main>
+</body>
+</html>
